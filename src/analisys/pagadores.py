@@ -13,3 +13,20 @@ def total_pix_por_municipio_pessoa(df: pd.DataFrame) -> pd.DataFrame:
         .sort_values("QT_PES_Total", ascending=False)
         .reset_index(drop=True)
     )
+
+
+def frequencia_pagamentos_por_pagador(df: pd.DataFrame) -> pd.DataFrame:
+    """Pagamentos por pagador municipal no período, separados por PF/PJ."""
+    from .comparacoes import dividir_seguro
+
+    resultado = df[COLUNAS_LOCALIZACAO].copy()
+    for pessoa in ("PF", "PJ"):
+        resultado[f"QT_Pagador{pessoa}"] = df[f"QT_Pagador{pessoa}"]
+        resultado[f"QT_PES_Pagador{pessoa}"] = df[f"QT_PES_Pagador{pessoa}"]
+    resultado["QT_PagadorTotal"] = df["QT_PagadorPF"] + df["QT_PagadorPJ"]
+    resultado["QT_PES_PagadorTotal"] = df["QT_PES_PagadorPF"] + df["QT_PES_PagadorPJ"]
+    for pessoa in ("PF", "PJ", "Total"):
+        resultado[f"PagamentosPorPagador{pessoa}"] = dividir_seguro(
+            resultado[f"QT_Pagador{pessoa}"], resultado[f"QT_PES_Pagador{pessoa}"]
+        )
+    return resultado.sort_values("PagamentosPorPagadorTotal", ascending=False).reset_index(drop=True)

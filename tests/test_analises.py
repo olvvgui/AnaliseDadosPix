@@ -6,7 +6,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 import pandas as pd
 
-from analisys import ANALISES, ticket_medio_base, total_pago_UF
+from analisys import (
+    ANALISES, ticket_medio_base, total_pago_UF, saldo_por_municipio,
+    comparacao_pf_pj_por_municipio, comparacao_pf_pj_por_regiao,
+    frequencia_pagamentos_por_pagador, ticket_medio_por_municipio,
+)
 from transform.etl import add_uf
 
 
@@ -33,6 +37,53 @@ class AnalisesTest(unittest.TestCase):
         self.assertEqual(ticket_medio_base(self.df).loc[0, "TicketMedio"], 55.)
         vazio = self.df.assign(QT_PagadorPF=0, QT_PagadorPJ=0)
         self.assertTrue(pd.isna(ticket_medio_base(vazio).loc[0, "TicketMedio"]))
+
+    def test_saldo_preserva_sinal_e_ordena(self):
+        df = self.df.copy()
+        df.loc[2, "VL_RecebedorPJ"] = 100.
+        resultado = saldo_por_municipio(df)
+        self.assertEqual(resultado["Municipio"].tolist(), ["C", "A", "B"])
+        self.assertEqual(resultado["Saldo"].tolist(), [75., -55., -198.])
+
+    def test_comparacao_regional_agrega_antes_de_calcular_ticket(self):
+        resultado = comparacao_pf_pj_por_regiao(self.df)
+        self.assertEqual(resultado["Sigla_Regiao"].tolist(), ["SE", "CO"])
+        se = resultado.iloc[0]
+        self.assertEqual(se["VL_PagadorTotal"], 330.)
+        self.assertEqual(se["QT_PagadorTotal"], 5)
+        self.assertEqual(se["TicketMedio_PagadorTotal"], 66.)
+        self.assertAlmostEqual(se["Participacao_VL_PagadorPF"], 300 / 330)
+        self.assertAlmostEqual(se["Participacao_QT_PagadorPJ"], 2 / 5)
+        self.assertEqual(se["VL_RecebedorTotal"], 77.)
+
+    def test_tickets_municipais_separam_pagamento_e_recebimento(self):
+        resultado = ticket_medio_por_municipio(self.df)
+        self.assertEqual(resultado["Municipio"].tolist(), ["B", "A", "C"])
+        a = resultado.set_index("Municipio").loc["A"]
+        self.assertEqual(a["TicketMedio_PagadorTotal"], 55.)
+        self.assertAlmostEqual(a["TicketMedio_RecebedorTotal"], 55 / 3)
+        self.assertEqual(a["TicketMedio_PagadorPF"], 100.)
+
+    def test_frequencia_usa_pagadores_e_nao_populacao(self):
+        df = self.df.copy()
+        df.loc[0, "QT_PagadorPF"] = 10
+        resultado = frequencia_pagamentos_por_pagador(df)
+        self.assertEqual(resultado.iloc[0]["Municipio"], "A")
+        self.assertEqual(resultado.iloc[0]["PagamentosPorPagadorPF"], 10.)
+        self.assertEqual(resultado.iloc[0]["PagamentosPorPagadorTotal"], 5.5)
+
+    def test_razoes_sem_denominador_sao_ausentes(self):
+        df = self.df.assign(
+            QT_PagadorPF=0, QT_PagadorPJ=0, VL_PagadorPF=0., VL_PagadorPJ=0.,
+            QT_PES_PagadorPF=0, QT_PES_PagadorPJ=0,
+        )
+        comparacao = comparacao_pf_pj_por_municipio(df)
+        for coluna in ("TicketMedio_PagadorTotal", "Participacao_VL_PagadorPF",
+                       "Participacao_QT_PagadorPJ"):
+            self.assertTrue(comparacao[coluna].isna().all())
+        self.assertTrue(frequencia_pagamentos_por_pagador(df)["PagamentosPorPagadorTotal"].isna().all())
+        df["QT_PES_PagadorPF"] = float("nan")
+        self.assertTrue(frequencia_pagamentos_por_pagador(df)["PagamentosPorPagadorTotal"].isna().all())
 
     def test_catalogo_retorna_tabelas_sem_alterar_entrada(self):
         original = self.df.copy(deep=True)
