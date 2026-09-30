@@ -1,0 +1,866 @@
+{
+  "servico": {
+    "acesso": "ANONIMO",
+    "localizacao": {
+      "nome": "Pix_DadosAbertos",
+      "titulo": "Estatísticas do Pix",
+      "descricao": "Estatísticas relativas a chaves Pix cadastradas no Diretório de Identificadores de Contas Transacionais (DICT), transações liquidadas no Sistema de Pagamentos Instantâneos (SPI) e às informações enviadas por participantes do Pix \nDados relativos às transações Pix: dados mensais referentes às transações liquidadas no Sistema de Pagamentos Instantâneos (SPI) e às informações enviadas por participantes do Pix de transações liquidadas fora do SPI (Doc. 1201).\nInformações periódicas sobre transações Pix contestadas pelos usuários pagadores via Mecanismo Especial de Devolução (MED)."
+    }
+  },
+  "versao": {
+    "nome": "v1"
+  },
+  "recursos": [
+    {
+      "localizacao": {
+        "nome": "PixUsuariosCadastradosDICT",
+        "titulo": "Usuários Cadastrados no DICT",
+        "descricao": "Estoque do último dia do mês de usuários cadastrados no DICT, por natureza do usuário"
+      },
+      "tipo": {
+        "localizacao": {
+          "nome": "PixUsuariosCadastradosDICT",
+          "titulo": "Usuários Cadastrados no DICT",
+          "descricao": "Estoque do último dia do mês de usuários cadastrados no DICT, por natureza do usuário"
+        },
+        "propriedades": [
+          {
+            "localizacao": {
+              "nome": "DataGraficosPix",
+              "titulo": "Data",
+              "descricao": "Data de referencia"
+            },
+            "tipo": "data"
+          },
+          {
+            "localizacao": {
+              "nome": "qtdUsuariosPessoaFisica",
+              "titulo": "Pessoa Física",
+              "descricao": "Quantidade de pessoas físicas"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "qtdUsuariosPessoaJuridica",
+              "titulo": "Pessoa Jurídica",
+              "descricao": "Quantidade de pessoas jurídicas"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "qtdUsuariosCadastradosDICTTotal",
+              "titulo": "Total",
+              "descricao": "Total de usuários cadastrados no DICT"
+            },
+            "tipo": "inteiro"
+          }
+        ]
+      },
+      "restricoes": {
+        "naoPaginavel": true,
+        "naoLimitavel": false,
+        "naoFiltravel": false,
+        "naoOrdenavel": false,
+        "naoProjetavel": false
+      }
+    },
+    {
+      "localizacao": {
+        "nome": "CnaePorteRecebedor",
+        "titulo": "Transações Pix por Perfil do Recebedor",
+        "descricao": "Quantidade e volume financeiro de transações Pix liquidadas, na visão do recebedor, por tipo de pessoa, seção CNAE, porte e forma de iniciação."
+      },
+      "parametros": [
+        {
+          "localizacao": {
+            "nome": "Database",
+            "titulo": "Data-base",
+            "descricao": "Data-base de referência no formato AAAAMM"
+          },
+          "tipo": "texto",
+          "opcional": false,
+          "padrao": "YYYYMM",
+          "exemplo": "202011"
+        }
+      ],
+      "tipo": {
+        "localizacao": {
+          "nome": "CnaePorteRecebedor",
+          "titulo": "Transações Pix por Perfil do Recebedor",
+          "descricao": "Quantidade e volume financeiro de transações Pix liquidadas, na visão do recebedor, por tipo de pessoa, seção CNAE, porte e forma de iniciação."
+        },
+        "propriedades": [
+          {
+            "localizacao": {
+              "nome": "AnoMes",
+              "titulo": "Data-base",
+              "descricao": "Os dados serão trazidos a partir da data-base fornecida como parâmetro no formato AAAAMM."
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "tipopessoa",
+              "titulo": "Tipo Pessoa do Recebedor",
+              "descricao": "PF - Pessoa Física ou PJ - Pessoa Jurídica"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "formainic",
+              "titulo": "Forma de Iniciação da Transação",
+              "descricao": "Forma de iniciação das transações: \niniciador com todas as informações do recebedor (INIC), QR Code estático(QRES), QR Code dinâmico (QRDN), inserção manual (MANU) e chave Pix (DICT)."
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "finalidade",
+              "titulo": "Finalidade da Transação",
+              "descricao": "IPAY (Compra ou transferência),  OTHR (Pix saque) , GSCB (Pix Troco), N/D (Não Disponível)"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "porte",
+              "titulo": "Porte do Recebedor",
+              "descricao": "Porte da Empresa (Microempresa, Pequeno Porte ou Demais)"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "mei",
+              "titulo": "Indicador Mei",
+              "descricao": "S = Pessoa jurídica MEI ou pessoa física titular de MEI.\nN = Não é MEI ou pessoa física não titular de MEI."
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "cnssecao",
+              "titulo": "CNAE Seção",
+              "descricao": "Classificação a nível de seção do CNAE"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "mesmatit",
+              "titulo": "Mesma Titularidade",
+              "descricao": "S= Pix entre contas de mesma titularidade  (pagador = recebedor); N= Pix entre contas de titularidade diferentes"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "naturezarel",
+              "titulo": "Natureza da Transação",
+              "descricao": "P2P - Pessoa para Pessoa, B2B - Empresa para Empresa, P2B - Pessoa para Empresa, B2P - Empresa para Pessoa, P2G - Pessoa para Governo, B2G - Empresa para Governo"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "qtpagador",
+              "titulo": "Qtde de pagadores",
+              "descricao": "Quantidade de pagadores únicos nessas transações"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "qtrecebedor",
+              "titulo": "Qtde de recebedores",
+              "descricao": "Quantidade de recebedores únicos nessas transações"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "qtlanliq",
+              "titulo": "Qtde de lançamentos liquidados",
+              "descricao": "Quantidade de lançamentos liquidados"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "vllanliq",
+              "titulo": "Valor de lançamentos liquidados",
+              "descricao": "Volume financeiro em R$ dos lançamentos liquidados"
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "vlcompra",
+              "titulo": "Valor da compra",
+              "descricao": "Valor da compra nessas transações (Pix Saque ou Pix troco)"
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "vldinespec",
+              "titulo": "Valor de dinheiro em espécie",
+              "descricao": "Valor de dinheiro em espécie (Pix Saque ou Pix troco)"
+            },
+            "tipo": "decimal"
+          }
+        ]
+      },
+      "restricoes": {
+        "naoPaginavel": true,
+        "naoLimitavel": false,
+        "naoFiltravel": false,
+        "naoOrdenavel": false,
+        "naoProjetavel": false
+      }
+    },
+    {
+      "localizacao": {
+        "nome": "ChavesPix",
+        "titulo": "Estoque de Chaves Pix por Participante",
+        "descricao": "Estoque de Chaves Pix no último dia do mês, por Participante Pix, por segmento, aberto por Pessoas Físicas (PF), Jurídicas (PF) e por tipo de chave."
+      },
+      "parametros": [
+        {
+          "localizacao": {
+            "nome": "Data",
+            "titulo": "Data Inicial",
+            "descricao": "Os estoques de chaves serão trazidos a partir da data inicial fornecida como parâmetro (no formato AAAA-MM-DD)."
+          },
+          "tipo": "texto",
+          "opcional": false,
+          "formato": "data",
+          "padrao": "YYYY-MM-DD",
+          "exemplo": "2020-11-16"
+        }
+      ],
+      "tipo": {
+        "localizacao": {
+          "nome": "ChavesPix",
+          "titulo": "Estoque de chaves Pix",
+          "descricao": "Estoque de chaves Pix ativas no último dia do mês, por tipo de chave"
+        },
+        "propriedades": [
+          {
+            "localizacao": {
+              "nome": "Data",
+              "titulo": "Data",
+              "descricao": "Data de referência do estoque de chaves"
+            },
+            "tipo": "data"
+          },
+          {
+            "localizacao": {
+              "nome": "ISPB",
+              "titulo": "ISPB",
+              "descricao": "Ispb do Participante Pix"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "Nome",
+              "titulo": "Nome do PSP",
+              "descricao": "Nome do Participante do Pix"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "NaturezaUsuario",
+              "titulo": "Natureza do Usuário",
+              "descricao": "Pessoa Física ou Pessoa Jurídica"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "TipoChave",
+              "titulo": "Tipo de Chave",
+              "descricao": "CPF, CNPJ, Celular, e-Mail ou Chave Aleatória"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "qtdChaves",
+              "titulo": "Quantidade de Chaves",
+              "descricao": "Estoque de chaves Pix ativas no último dia do mês"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "Segmento",
+              "titulo": "Segmento da instituição",
+              "descricao": "Segmento da instituição"
+            },
+            "tipo": "texto"
+          }
+        ]
+      },
+      "restricoes": {
+        "naoPaginavel": true,
+        "naoLimitavel": false,
+        "naoFiltravel": false,
+        "naoOrdenavel": false,
+        "naoProjetavel": false
+      }
+    },
+    {
+      "localizacao": {
+        "nome": "TransacoesPixPorMunicipio",
+        "titulo": "Transações Pix por Município",
+        "descricao": "Transações Pix liquidadas por município e por pessoas físicas (PF) e jurídicas (PJ), considerando a perspectiva do pagador e do recebedor."
+      },
+      "parametros": [
+        {
+          "localizacao": {
+            "nome": "DataBase",
+            "titulo": "Data-base",
+            "descricao": "Os dados serão trazidos a partir da data-base fornecida como parâmetro no formato AAAAMM."
+          },
+          "tipo": "texto",
+          "opcional": false,
+          "exemplo": "202011"
+        }
+      ],
+      "tipo": {
+        "localizacao": {
+          "nome": "TransacoesPixPorMunicipio",
+          "titulo": "Transações Pix por Município",
+          "descricao": "Transações Pix liquidadas por município e por pessoas físicas (PF) e jurídicas (PJ), considerando a perspectiva do pagador e do recebedor."
+        },
+        "propriedades": [
+          {
+            "localizacao": {
+              "nome": "AnoMes",
+              "titulo": "Data-base",
+              "descricao": "Data-base no formato AAAAMM"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "Municipio_Ibge",
+              "titulo": "Código Município",
+              "descricao": "Código IBGE do município"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "Municipio",
+              "titulo": "Município",
+              "descricao": "Nome do município"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "Estado_Ibge",
+              "titulo": "Código Estado",
+              "descricao": "Código IBGE do estado"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "Estado",
+              "titulo": "Estado",
+              "descricao": "Nome do Estado"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "Sigla_Regiao",
+              "titulo": "Sigla Região",
+              "descricao": "Sigla da Região"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "Regiao",
+              "titulo": "Região",
+              "descricao": "Região do país (Norte, Nordeste, Sul, Sudeste e Centro-Oeste)."
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "VL_PagadorPF",
+              "titulo": "Valor Pagador PF ",
+              "descricao": "Volume financeiro em R$ das transações cujo Pagador é uma pessoa física (PF)."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QT_PagadorPF",
+              "titulo": "Quantidade de Transações Pagador PF",
+              "descricao": "Quantidade de transações cujo Pagador é uma pessoa física (PF)."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "VL_PagadorPJ",
+              "titulo": "Valor Pagador PJ",
+              "descricao": "Volume financeiro em R$ das transações cujo Pagador é uma pessoa jurídica (PJ)."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QT_PagadorPJ",
+              "titulo": "Quantidade de Transações Pagador PJ",
+              "descricao": "Quantidade de transações cujo Pagador é uma pessoa jurídica (PJ)."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "VL_RecebedorPF",
+              "titulo": "Valor Recebedor PF",
+              "descricao": "Volume financeiro em R$ das transações cujo Recebedor é uma pessoa física (PF)."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QT_RecebedorPF",
+              "titulo": "Quantidade de Transações Recebedor PF",
+              "descricao": "Quantidade de transações cujo Recebedor é uma pessoa física (PF)."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "VL_RecebedorPJ",
+              "titulo": "Valor Recebedor PJ",
+              "descricao": "Volume financeiro em R$ das transações cujo Recebedor é uma pessoa jurídica (PJ)."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QT_RecebedorPJ",
+              "titulo": "Quantidade de Transações Recebedor PJ",
+              "descricao": "Quantidade de transações cujo Recebedor é uma pessoa jurídica (PJ)."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QT_PES_PagadorPF",
+              "titulo": "Quantidade Pagador Pessoa PF",
+              "descricao": "Quantidade de pagadores pessoas físicas"
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QT_PES_PagadorPJ",
+              "titulo": "Quantidade Pagador Pessoa PJ",
+              "descricao": "Quantidade de pagadores pessoas jurídicas"
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QT_PES_RecebedorPF",
+              "titulo": "Quantidade Recebedor Pessoa PF",
+              "descricao": "Quantidade de recebedores pessoas físicas"
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QT_PES_RecebedorPJ",
+              "titulo": "Quantidade Recebedor Pessoa PJ",
+              "descricao": "Quantidade de recebedores pessoas jurídicas"
+            },
+            "tipo": "decimal"
+          }
+        ]
+      },
+      "restricoes": {
+        "naoPaginavel": true,
+        "naoLimitavel": false,
+        "naoFiltravel": false,
+        "naoOrdenavel": false,
+        "naoProjetavel": false
+      }
+    },
+    {
+      "localizacao": {
+        "nome": "EstatisticasTransacoesPix",
+        "titulo": "Estatisticas de transações Pix",
+        "descricao": "Quantidade e volume financeiro de transações Pix liquidadas mensalmente. Não inclui Pix liquidados nos livros do participante, isto é, transações não enviadas para liquidação no SPI."
+      },
+      "parametros": [
+        {
+          "localizacao": {
+            "nome": "Database",
+            "titulo": "Data-base",
+            "descricao": "Data-base de referência no formato AAAAMM"
+          },
+          "tipo": "texto",
+          "opcional": false,
+          "padrao": "YYYYMM",
+          "exemplo": "202011"
+        }
+      ],
+      "tipo": {
+        "localizacao": {
+          "nome": "EstatisticasTransacoesPix",
+          "titulo": "Estatisticas de transações Pix",
+          "descricao": "Quantidade e volume financeiro de transações Pix"
+        },
+        "propriedades": [
+          {
+            "localizacao": {
+              "nome": "AnoMes",
+              "titulo": "Data-base - ano/mês",
+              "descricao": "Data-base - ano/mês"
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "PAG_PFPJ",
+              "titulo": "Tipo de Pessoa do Pagador",
+              "descricao": "PF= Pessoa Física\r\nPJ= Pessoa Jurídica"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "REC_PFPJ",
+              "titulo": "Tipo de Pessoa do Recebedor",
+              "descricao": "PF= Pessoa Física\r\nPJ= Pessoa Jurídica"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "PAG_REGIAO",
+              "titulo": "Região do Pagador",
+              "descricao": "Região do domicílio do usuário pagador."
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "REC_REGIAO",
+              "titulo": "Região do Recebedor",
+              "descricao": "Região do domicílio do usuário recebedor."
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "PAG_IDADE",
+              "titulo": "Idade do Pagador",
+              "descricao": "Idade em anos do usuário pagador"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "REC_IDADE",
+              "titulo": "Idade do Recebedor",
+              "descricao": "Idade em anos do usuário recebedor"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "FORMAINICIACAO",
+              "titulo": "Forma de iniciação da transação",
+              "descricao": "Forma de iniciação das transações: \r\niniciador com todas as informações do recebedor (INIC), QR Code estático(QRES), QR Code dinâmico (QRDN), inserção manual (MANU) e chave Pix (DICT)."
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "NATUREZA",
+              "titulo": "Natureza da transação",
+              "descricao": "P2P - Pessoa para Pessoa, B2B - Empresa para Empresa, P2B - Pessoa para Empresa, B2P - Empresa para Pessoa, P2G - Pessoa para Governo, B2G - Empresa para Governo"
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "FINALIDADE",
+              "titulo": "Finalidade da Transação",
+              "descricao": "Finalidade da transação Pix: transferência, saque ou troco."
+            },
+            "tipo": "texto"
+          },
+          {
+            "localizacao": {
+              "nome": "VALOR",
+              "titulo": "Valor das Transações Pix",
+              "descricao": "Volume financeiro de transações Pix liquidadas mensalmente"
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QUANTIDADE",
+              "titulo": "Quantidade Total de Transações Pix",
+              "descricao": "Quantidade de transações Pix liquidadas mensalmente"
+            },
+            "tipo": "decimal"
+          }
+        ]
+      },
+      "restricoes": {
+        "naoPaginavel": true,
+        "naoLimitavel": false,
+        "naoFiltravel": false,
+        "naoOrdenavel": false,
+        "naoProjetavel": false
+      }
+    },
+    {
+      "localizacao": {
+        "nome": "EstatisticasFraudesPix",
+        "titulo": "Estatísticas de Fraude no Pix (MED)",
+        "descricao": "Este recurso reúne informações periódicas sobre transações Pix contestadas pelos usuários pagadores via Mecanismo Especial de Devolução (MED) previsto no Art. 41-B, inciso I, do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020, abrangendo tanto os volumes quanto os valores envolvidos em situações de suspeita de fraude.\nDados serão publicados 30 dias após o término do mês."
+      },
+      "parametros": [
+        {
+          "localizacao": {
+            "nome": "Database",
+            "titulo": "Data-base",
+            "descricao": "Os dados serão trazidos a partir da data-base fornecida como parâmetro no formato AAAAMM."
+          },
+          "tipo": "texto",
+          "opcional": false,
+          "padrao": "YYYYMM",
+          "exemplo": "202011"
+        }
+      ],
+      "tipo": {
+        "localizacao": {
+          "nome": "EstatisticasFraudesPix",
+          "titulo": "Estatísticas de Fraude no Pix (MED)",
+          "descricao": "Estatísticas de Fraude no Pix (MED)"
+        },
+        "propriedades": [
+          {
+            "localizacao": {
+              "nome": "AnoMes",
+              "titulo": "Data-base",
+              "descricao": "Data de referência da informação, correspondente ao mês que foram criadas as notificações de infração e bloqueios cautelares objeto deste relatório no Pix."
+            },
+            "tipo": "inteiro"
+          },
+          {
+            "localizacao": {
+              "nome": "QtdePixcontestados",
+              "titulo": "Qtde Pix contestados",
+              "descricao": "Corresponde à quantidade de transações Pix liquidadas que foram posteriormente contestadas pelos usuários pagadores."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "Qtdecontestacoesaceitas",
+              "titulo": "Qtde contestações aceitas",
+              "descricao": "Corresponde à quantidade de transações Pix cujas contestações foram acatadas pelas instituições detentoras das contas dos usuários recebedores."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "Qtdecontestacoesrejeitadas",
+              "titulo": "Qtde contestações rejeitadas",
+              "descricao": "Corresponde à quantidade de transações Pix cujas contestações não foram aceitas pelas instituições  detentoras das contas dos usuários recebedores."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "Qtdecontestacoesaceitasacada100mil",
+              "titulo": "Qtde contestações aceitas a cada 100.000 transações",
+              "descricao": "(Qtd Pix contestados/Total de Transações de Pix Liquidadas no SPI) x 100.000"
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QtdeUsuarioscommarcacoesdefraude",
+              "titulo": "Qtde Usuários com marcações de fraude",
+              "descricao": "Corresponde  à quantidade de usuários que receberam marcações de fraudes no Pix."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QtdeChavesPixcommarcacoesdefraude",
+              "titulo": "Qtde Chaves Pix com marcações de fraude",
+              "descricao": "Corresponde à quantidade de chaves que receberam marcação de fraudes no Pix."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "ValorPixcontestadosaceitos",
+              "titulo": "Valor Pix contestados aceitos (R$)",
+              "descricao": "Corresponde ao montante de recursos contestados no Pix cuja contestação foi acatada pelas instituições detentoras das contas dos usuários recebedores."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QuantidadedevolvidaintegralmentepormeiodoMED",
+              "titulo": "Quantidade devolvida integralmente por meio do MED",
+              "descricao": "Corresponde à quantidade de Pix contestados e devolvidos integralmente ao usuário pagador durante o processo de contestação, sem considerar as eventuais devoluções parciais previstas no art. 41-D, § 2º,  do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "ValorPixdevolvidosintegralmente",
+              "titulo": "Valor Pix devolvidos integralmente por meio do MED (R$)",
+              "descricao": "Corresponde ao montante de recursos devolvidos integralmente ao usuário pagador durante o processo de contestação, sem considerar as eventuais devoluções parciais previstas no art. 41-D, § 2º,  do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QuantidadedevolvidaparcialmentepormeiodoMED",
+              "titulo": "Quantidade devolvida parcialmente por meio do MED",
+              "descricao": "Corresponde à quantidade de Pix contestados e devolvidos parcialmente ao usuário pagador durante o processo de contestação, sem considerar as eventuais devoluções parciais previstas no art. 41-D, § 2º,  do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "ValorPixdevolvidosparcialmente",
+              "titulo": "Valor Pix devolvidos parcialmente por meio do MED (R$)",
+              "descricao": "Corresponde ao montante de recursos devolvidos parcialmente ao usuário pagador durante o processo de contestação, sem considerar as eventuais devoluções parciais previstas no art. 41-D, § 2º,  do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "ValorPixresidualnaodevolvido",
+              "titulo": "Valor Pix residual não devolvido após devolução parcial durante o processo de contestação",
+              "descricao": "Corresponde ao montante de recursos contestados no Pix que não foram devolvidos parcialmente durante o processo de contestação  por insuficiência de saldo na conta do usuário recebedor."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "Quantidadedenaodevolvidossaldoinsuficiente",
+              "titulo": "Quantidade de Pix integralmente não devolvidos - saldo insuficiente",
+              "descricao": "Corresponde a à quantidade de Pix contestados, mas que foram integralmente não devolvidos por insuficiência de saldo na conta do usuário recebedor contestado."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "ValorPixnaodevolvidossaldoinsuficiente",
+              "titulo": "Valor Pix integralmente não devolvidos - saldo insuficiente (R$)",
+              "descricao": "Corresponde ao montante de recursos contestados no Pix, mas que foram integralmente não devolvidos por insuficiência de saldo na conta do usuário recebedor contestado."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "Quantidadedenaodevolvidoscontaencerrada",
+              "titulo": "Quantidade  de Pix integralmente não devolvidos - conta encerrada",
+              "descricao": "Corresponde à quantidade de Pix contestados, mas que foram integralmente não devolvidos pelo fato de a conta do usuário recebedor contestado estar encerrada."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "Valornaodevolvidoscontaencerrada",
+              "titulo": "Valor Pix integralmente não devolvidos - conta encerrada (R$)",
+              "descricao": "Corresponde ao montante de recursos contestados no Pix, mas que foram integralmente não devolvidos pelo fato de a conta do usuário recebedor contestado estar encerrada."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "Quantidadedenaodevolvidosmotivosdiversos",
+              "titulo": "Quantidade de Pix integralmente não devolvidos - motivos diversos",
+              "descricao": "Corresponde a à quantidade de Pix contestados, mas que foram integralmente não devolvidos por outros motivos que não o encerramento ou a insuficiência de saldo na conta do usuário recebedor contestado."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "ValorPixnaodevolvidosmotivosdiversos",
+              "titulo": "Valor Pix integralmente não devolvidos - motivos diversos (R$)",
+              "descricao": "Corresponde ao montante de recursos contestados no Pix, mas que foram integralmente não devolvidos por outros motivos que não o encerramento ou a insuficiência de saldo na conta do usuário recebedor contestado."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "PercentualdeDevolucao",
+              "titulo": "Percentual de Devolução",
+              "descricao": "Razão entre o Valor total Pix devolvidos e o Valor Pix contestados aceitos."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QtdePixbloqueadoscautelarmenteeliberados",
+              "titulo": "Qtde Pix bloqueados cautelarmente e liberados",
+              "descricao": "Corresponde ao número de Pix enviados e que, após bloqueio cautelar realizado pela instituição detentora da conta do usuário recebedor, foram liberados ao usuário recebedor por não haver evidência de fraude na transação."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "ValorPixbloqueadoscautelarmenteeliberados",
+              "titulo": "Valor Pix bloqueados cautelarmente e liberados (R$)",
+              "descricao": "Corresponde ao montante de recursos enviados por Pix e que, após bloqueio cautelar realizado pela instituição detentora da conta do usuário recebedor, foram liberados ao usuário recebedor por não haver evidência de fraude na transação."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "QtdePixbloqueadoscautelarmenteedevolvidos",
+              "titulo": "Qtde Pix bloqueados cautelarmente e devolvidos",
+              "descricao": "Corresponde ao número de transações Pix enviadas e que, após bloqueio cautelar realizado pela instituição detentora da conta do usuário recebedor, foram devolvidas ao usuário pagador em face de fundada suspeita de fraude na transação."
+            },
+            "tipo": "decimal"
+          },
+          {
+            "localizacao": {
+              "nome": "ValorPixbloqueadoscautelarmenteedevolvidos",
+              "titulo": "Valor Pix bloqueados cautelarmente e devolvidos (R$)",
+              "descricao": "Corresponde ao montante de recursos enviados por Pix e que, após bloqueio cautelar realizado pela instituição detentora da conta do usuário recebedor, foram devolvidas ao usuário pagador em face de fundada suspeita de fraude na transação."
+            },
+            "tipo": "decimal"
+          }
+        ]
+      },
+      "restricoes": {
+        "naoPaginavel": true,
+        "naoLimitavel": false,
+        "naoFiltravel": false,
+        "naoOrdenavel": false,
+        "naoProjetavel": false
+      }
+    }
+  ]
+}

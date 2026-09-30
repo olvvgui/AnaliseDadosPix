@@ -1,0 +1,916 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "description": "Estatísticas relativas a chaves Pix cadastradas no Diretório de Identificadores de Contas Transacionais (DICT), transações liquidadas no Sistema de Pagamentos Instantâneos (SPI) e às informações enviadas por participantes do Pix \nDados relativos às transações Pix: dados mensais referentes às transações liquidadas no Sistema de Pagamentos Instantâneos (SPI) e às informações enviadas por participantes do Pix de transações liquidadas fora do SPI (Doc. 1201).\nInformações periódicas sobre transações Pix contestadas pelos usuários pagadores via Mecanismo Especial de Devolução (MED).",
+    "version": "v1",
+    "title": "Estatísticas do Pix"
+  },
+  "host": "olinda.bcb.gov.br",
+  "basePath": "/olinda/servico/Pix_DadosAbertos/versao/v1/odata",
+  "schemes": [
+    "https"
+  ],
+  "produces": [
+    "application/json;odata.metadata=minimal",
+    "application/xml",
+    "text/csv",
+    "text/plain",
+    "text/html"
+  ],
+  "paths": {
+    "/PixUsuariosCadastradosDICT": {
+      "get": {
+        "summary": "Usuários Cadastrados no DICT",
+        "description": "Estoque do último dia do mês de usuários cadastrados no DICT, por natureza do usuário",
+        "operationId": "PixUsuariosCadastradosDICT",
+        "parameters": [
+          {
+            "name": "$format",
+            "in": "query",
+            "description": "Tipo de conteúdo que será retornado",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "json",
+              "xml",
+              "text/csv",
+              "text/plain",
+              "text/html"
+            ]
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Propriedades para ordenação das entidades. e.g. Nome asc, Idade desc",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filtro de seleção de entidades. e.g. Nome eq 'João'",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Número máximo (maior que zero) de entidades que serão retornadas",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/RespostaPixUsuariosCadastradosDICT"
+            }
+          }
+        }
+      }
+    },
+    "/CnaePorteRecebedor(Database=@Database)": {
+      "get": {
+        "summary": "Transações Pix por Perfil do Recebedor",
+        "description": "Quantidade e volume financeiro de transações Pix liquidadas, na visão do recebedor, por tipo de pessoa, seção CNAE, porte e forma de iniciação.",
+        "operationId": "CnaePorteRecebedor",
+        "parameters": [
+          {
+            "name": "@Database",
+            "in": "query",
+            "description": "Data-base",
+            "required": true,
+            "type": "string",
+            "pattern": "'([^']|'')*'"
+          },
+          {
+            "name": "$format",
+            "in": "query",
+            "description": "Tipo de conteúdo que será retornado",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "json",
+              "xml",
+              "text/csv",
+              "text/plain",
+              "text/html"
+            ]
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Propriedades para ordenação das entidades. e.g. Nome asc, Idade desc",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filtro de seleção de entidades. e.g. Nome eq 'João'",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Número máximo (maior que zero) de entidades que serão retornadas",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/RespostaCnaePorteRecebedor"
+            }
+          }
+        }
+      }
+    },
+    "/ChavesPix(Data=@Data)": {
+      "get": {
+        "summary": "Estoque de Chaves Pix por Participante",
+        "description": "Estoque de Chaves Pix no último dia do mês, por Participante Pix, por segmento, aberto por Pessoas Físicas (PF), Jurídicas (PF) e por tipo de chave.",
+        "operationId": "ChavesPix",
+        "parameters": [
+          {
+            "name": "@Data",
+            "in": "query",
+            "description": "Data Inicial",
+            "required": true,
+            "type": "string",
+            "pattern": "'([^']|'')*'"
+          },
+          {
+            "name": "$format",
+            "in": "query",
+            "description": "Tipo de conteúdo que será retornado",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "json",
+              "xml",
+              "text/csv",
+              "text/plain",
+              "text/html"
+            ]
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Propriedades para ordenação das entidades. e.g. Nome asc, Idade desc",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filtro de seleção de entidades. e.g. Nome eq 'João'",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Número máximo (maior que zero) de entidades que serão retornadas",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/RespostaChavesPix"
+            }
+          }
+        }
+      }
+    },
+    "/TransacoesPixPorMunicipio(DataBase=@DataBase)": {
+      "get": {
+        "summary": "Transações Pix por Município",
+        "description": "Transações Pix liquidadas por município e por pessoas físicas (PF) e jurídicas (PJ), considerando a perspectiva do pagador e do recebedor.",
+        "operationId": "TransacoesPixPorMunicipio",
+        "parameters": [
+          {
+            "name": "@DataBase",
+            "in": "query",
+            "description": "Data-base",
+            "required": true,
+            "type": "string",
+            "pattern": "'([^']|'')*'"
+          },
+          {
+            "name": "$format",
+            "in": "query",
+            "description": "Tipo de conteúdo que será retornado",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "json",
+              "xml",
+              "text/csv",
+              "text/plain",
+              "text/html"
+            ]
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Propriedades para ordenação das entidades. e.g. Nome asc, Idade desc",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filtro de seleção de entidades. e.g. Nome eq 'João'",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Número máximo (maior que zero) de entidades que serão retornadas",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/RespostaTransacoesPixPorMunicipio"
+            }
+          }
+        }
+      }
+    },
+    "/EstatisticasTransacoesPix(Database=@Database)": {
+      "get": {
+        "summary": "Estatisticas de transações Pix",
+        "description": "Quantidade e volume financeiro de transações Pix liquidadas mensalmente. Não inclui Pix liquidados nos livros do participante, isto é, transações não enviadas para liquidação no SPI.",
+        "operationId": "EstatisticasTransacoesPix",
+        "parameters": [
+          {
+            "name": "@Database",
+            "in": "query",
+            "description": "Data-base",
+            "required": true,
+            "type": "string",
+            "pattern": "'([^']|'')*'"
+          },
+          {
+            "name": "$format",
+            "in": "query",
+            "description": "Tipo de conteúdo que será retornado",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "json",
+              "xml",
+              "text/csv",
+              "text/plain",
+              "text/html"
+            ]
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Propriedades para ordenação das entidades. e.g. Nome asc, Idade desc",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filtro de seleção de entidades. e.g. Nome eq 'João'",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Número máximo (maior que zero) de entidades que serão retornadas",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/RespostaEstatisticasTransacoesPix"
+            }
+          }
+        }
+      }
+    },
+    "/EstatisticasFraudesPix(Database=@Database)": {
+      "get": {
+        "summary": "Estatísticas de Fraude no Pix (MED)",
+        "description": "Este recurso reúne informações periódicas sobre transações Pix contestadas pelos usuários pagadores via Mecanismo Especial de Devolução (MED) previsto no Art. 41-B, inciso I, do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020, abrangendo tanto os volumes quanto os valores envolvidos em situações de suspeita de fraude.\nDados serão publicados 30 dias após o término do mês.",
+        "operationId": "EstatisticasFraudesPix",
+        "parameters": [
+          {
+            "name": "@Database",
+            "in": "query",
+            "description": "Data-base",
+            "required": true,
+            "type": "string",
+            "pattern": "'([^']|'')*'"
+          },
+          {
+            "name": "$format",
+            "in": "query",
+            "description": "Tipo de conteúdo que será retornado",
+            "required": false,
+            "type": "string",
+            "enum": [
+              "json",
+              "xml",
+              "text/csv",
+              "text/plain",
+              "text/html"
+            ]
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Propriedades para ordenação das entidades. e.g. Nome asc, Idade desc",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filtro de seleção de entidades. e.g. Nome eq 'João'",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "Número máximo (maior que zero) de entidades que serão retornadas",
+            "required": false,
+            "type": "integer",
+            "minimum": 1,
+            "format": "int32"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/RespostaEstatisticasFraudesPix"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "CnaePorteRecebedor": {
+      "properties": {
+        "AnoMes": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Os dados serão trazidos a partir da data-base fornecida como parâmetro no formato AAAAMM.",
+          "title": "Data-base"
+        },
+        "tipopessoa": {
+          "type": "string",
+          "description": "PF - Pessoa Física ou PJ - Pessoa Jurídica",
+          "title": "Tipo Pessoa do Recebedor"
+        },
+        "formainic": {
+          "type": "string",
+          "description": "Forma de iniciação das transações: \niniciador com todas as informações do recebedor (INIC), QR Code estático(QRES), QR Code dinâmico (QRDN), inserção manual (MANU) e chave Pix (DICT).",
+          "title": "Forma de Iniciação da Transação"
+        },
+        "finalidade": {
+          "type": "string",
+          "description": "IPAY (Compra ou transferência),  OTHR (Pix saque) , GSCB (Pix Troco), N/D (Não Disponível)",
+          "title": "Finalidade da Transação"
+        },
+        "porte": {
+          "type": "string",
+          "description": "Porte da Empresa (Microempresa, Pequeno Porte ou Demais)",
+          "title": "Porte do Recebedor"
+        },
+        "mei": {
+          "type": "string",
+          "description": "S = Pessoa jurídica MEI ou pessoa física titular de MEI.\nN = Não é MEI ou pessoa física não titular de MEI.",
+          "title": "Indicador Mei"
+        },
+        "cnssecao": {
+          "type": "string",
+          "description": "Classificação a nível de seção do CNAE",
+          "title": "CNAE Seção"
+        },
+        "mesmatit": {
+          "type": "string",
+          "description": "S= Pix entre contas de mesma titularidade  (pagador = recebedor); N= Pix entre contas de titularidade diferentes",
+          "title": "Mesma Titularidade"
+        },
+        "naturezarel": {
+          "type": "string",
+          "description": "P2P - Pessoa para Pessoa, B2B - Empresa para Empresa, P2B - Pessoa para Empresa, B2P - Empresa para Pessoa, P2G - Pessoa para Governo, B2G - Empresa para Governo",
+          "title": "Natureza da Transação"
+        },
+        "qtpagador": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Quantidade de pagadores únicos nessas transações",
+          "title": "Qtde de pagadores"
+        },
+        "qtrecebedor": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Quantidade de recebedores únicos nessas transações",
+          "title": "Qtde de recebedores"
+        },
+        "qtlanliq": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Quantidade de lançamentos liquidados",
+          "title": "Qtde de lançamentos liquidados"
+        },
+        "vllanliq": {
+          "type": "number",
+          "description": "Volume financeiro em R$ dos lançamentos liquidados",
+          "title": "Valor de lançamentos liquidados"
+        },
+        "vlcompra": {
+          "type": "number",
+          "description": "Valor da compra nessas transações (Pix Saque ou Pix troco)",
+          "title": "Valor da compra"
+        },
+        "vldinespec": {
+          "type": "number",
+          "description": "Valor de dinheiro em espécie (Pix Saque ou Pix troco)",
+          "title": "Valor de dinheiro em espécie"
+        }
+      },
+      "description": "Quantidade e volume financeiro de transações Pix liquidadas, na visão do recebedor, por tipo de pessoa, seção CNAE, porte e forma de iniciação."
+    },
+    "RespostaCnaePorteRecebedor": {
+      "properties": {
+        "@odata.context": {
+          "type": "string"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CnaePorteRecebedor"
+          }
+        }
+      }
+    },
+    "ChavesPix": {
+      "properties": {
+        "Data": {
+          "type": "string",
+          "format": "date",
+          "description": "Data de referência do estoque de chaves",
+          "title": "Data"
+        },
+        "ISPB": {
+          "type": "string",
+          "description": "Ispb do Participante Pix",
+          "title": "ISPB"
+        },
+        "Nome": {
+          "type": "string",
+          "description": "Nome do Participante do Pix",
+          "title": "Nome do PSP"
+        },
+        "NaturezaUsuario": {
+          "type": "string",
+          "description": "Pessoa Física ou Pessoa Jurídica",
+          "title": "Natureza do Usuário"
+        },
+        "TipoChave": {
+          "type": "string",
+          "description": "CPF, CNPJ, Celular, e-Mail ou Chave Aleatória",
+          "title": "Tipo de Chave"
+        },
+        "qtdChaves": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Estoque de chaves Pix ativas no último dia do mês",
+          "title": "Quantidade de Chaves"
+        },
+        "Segmento": {
+          "type": "string",
+          "description": "Segmento da instituição",
+          "title": "Segmento da instituição"
+        }
+      },
+      "description": "Estoque de chaves Pix ativas no último dia do mês, por tipo de chave"
+    },
+    "RespostaChavesPix": {
+      "properties": {
+        "@odata.context": {
+          "type": "string"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/ChavesPix"
+          }
+        }
+      }
+    },
+    "TransacoesPixPorMunicipio": {
+      "properties": {
+        "AnoMes": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Data-base no formato AAAAMM",
+          "title": "Data-base"
+        },
+        "Municipio_Ibge": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Código IBGE do município",
+          "title": "Código Município"
+        },
+        "Municipio": {
+          "type": "string",
+          "description": "Nome do município",
+          "title": "Município"
+        },
+        "Estado_Ibge": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Código IBGE do estado",
+          "title": "Código Estado"
+        },
+        "Estado": {
+          "type": "string",
+          "description": "Nome do Estado",
+          "title": "Estado"
+        },
+        "Sigla_Regiao": {
+          "type": "string",
+          "description": "Sigla da Região",
+          "title": "Sigla Região"
+        },
+        "Regiao": {
+          "type": "string",
+          "description": "Região do país (Norte, Nordeste, Sul, Sudeste e Centro-Oeste).",
+          "title": "Região"
+        },
+        "VL_PagadorPF": {
+          "type": "number",
+          "description": "Volume financeiro em R$ das transações cujo Pagador é uma pessoa física (PF).",
+          "title": "Valor Pagador PF "
+        },
+        "QT_PagadorPF": {
+          "type": "number",
+          "description": "Quantidade de transações cujo Pagador é uma pessoa física (PF).",
+          "title": "Quantidade de Transações Pagador PF"
+        },
+        "VL_PagadorPJ": {
+          "type": "number",
+          "description": "Volume financeiro em R$ das transações cujo Pagador é uma pessoa jurídica (PJ).",
+          "title": "Valor Pagador PJ"
+        },
+        "QT_PagadorPJ": {
+          "type": "number",
+          "description": "Quantidade de transações cujo Pagador é uma pessoa jurídica (PJ).",
+          "title": "Quantidade de Transações Pagador PJ"
+        },
+        "VL_RecebedorPF": {
+          "type": "number",
+          "description": "Volume financeiro em R$ das transações cujo Recebedor é uma pessoa física (PF).",
+          "title": "Valor Recebedor PF"
+        },
+        "QT_RecebedorPF": {
+          "type": "number",
+          "description": "Quantidade de transações cujo Recebedor é uma pessoa física (PF).",
+          "title": "Quantidade de Transações Recebedor PF"
+        },
+        "VL_RecebedorPJ": {
+          "type": "number",
+          "description": "Volume financeiro em R$ das transações cujo Recebedor é uma pessoa jurídica (PJ).",
+          "title": "Valor Recebedor PJ"
+        },
+        "QT_RecebedorPJ": {
+          "type": "number",
+          "description": "Quantidade de transações cujo Recebedor é uma pessoa jurídica (PJ).",
+          "title": "Quantidade de Transações Recebedor PJ"
+        },
+        "QT_PES_PagadorPF": {
+          "type": "number",
+          "description": "Quantidade de pagadores pessoas físicas",
+          "title": "Quantidade Pagador Pessoa PF"
+        },
+        "QT_PES_PagadorPJ": {
+          "type": "number",
+          "description": "Quantidade de pagadores pessoas jurídicas",
+          "title": "Quantidade Pagador Pessoa PJ"
+        },
+        "QT_PES_RecebedorPF": {
+          "type": "number",
+          "description": "Quantidade de recebedores pessoas físicas",
+          "title": "Quantidade Recebedor Pessoa PF"
+        },
+        "QT_PES_RecebedorPJ": {
+          "type": "number",
+          "description": "Quantidade de recebedores pessoas jurídicas",
+          "title": "Quantidade Recebedor Pessoa PJ"
+        }
+      },
+      "description": "Transações Pix liquidadas por município e por pessoas físicas (PF) e jurídicas (PJ), considerando a perspectiva do pagador e do recebedor."
+    },
+    "RespostaTransacoesPixPorMunicipio": {
+      "properties": {
+        "@odata.context": {
+          "type": "string"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/TransacoesPixPorMunicipio"
+          }
+        }
+      }
+    },
+    "EstatisticasTransacoesPix": {
+      "properties": {
+        "AnoMes": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Data-base - ano/mês",
+          "title": "Data-base - ano/mês"
+        },
+        "PAG_PFPJ": {
+          "type": "string",
+          "description": "PF= Pessoa Física\r\nPJ= Pessoa Jurídica",
+          "title": "Tipo de Pessoa do Pagador"
+        },
+        "REC_PFPJ": {
+          "type": "string",
+          "description": "PF= Pessoa Física\r\nPJ= Pessoa Jurídica",
+          "title": "Tipo de Pessoa do Recebedor"
+        },
+        "PAG_REGIAO": {
+          "type": "string",
+          "description": "Região do domicílio do usuário pagador.",
+          "title": "Região do Pagador"
+        },
+        "REC_REGIAO": {
+          "type": "string",
+          "description": "Região do domicílio do usuário recebedor.",
+          "title": "Região do Recebedor"
+        },
+        "PAG_IDADE": {
+          "type": "string",
+          "description": "Idade em anos do usuário pagador",
+          "title": "Idade do Pagador"
+        },
+        "REC_IDADE": {
+          "type": "string",
+          "description": "Idade em anos do usuário recebedor",
+          "title": "Idade do Recebedor"
+        },
+        "FORMAINICIACAO": {
+          "type": "string",
+          "description": "Forma de iniciação das transações: \r\niniciador com todas as informações do recebedor (INIC), QR Code estático(QRES), QR Code dinâmico (QRDN), inserção manual (MANU) e chave Pix (DICT).",
+          "title": "Forma de iniciação da transação"
+        },
+        "NATUREZA": {
+          "type": "string",
+          "description": "P2P - Pessoa para Pessoa, B2B - Empresa para Empresa, P2B - Pessoa para Empresa, B2P - Empresa para Pessoa, P2G - Pessoa para Governo, B2G - Empresa para Governo",
+          "title": "Natureza da transação"
+        },
+        "FINALIDADE": {
+          "type": "string",
+          "description": "Finalidade da transação Pix: transferência, saque ou troco.",
+          "title": "Finalidade da Transação"
+        },
+        "VALOR": {
+          "type": "number",
+          "description": "Volume financeiro de transações Pix liquidadas mensalmente",
+          "title": "Valor das Transações Pix"
+        },
+        "QUANTIDADE": {
+          "type": "number",
+          "description": "Quantidade de transações Pix liquidadas mensalmente",
+          "title": "Quantidade Total de Transações Pix"
+        }
+      },
+      "description": "Quantidade e volume financeiro de transações Pix"
+    },
+    "RespostaEstatisticasTransacoesPix": {
+      "properties": {
+        "@odata.context": {
+          "type": "string"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EstatisticasTransacoesPix"
+          }
+        }
+      }
+    },
+    "EstatisticasFraudesPix": {
+      "properties": {
+        "AnoMes": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Data de referência da informação, correspondente ao mês que foram criadas as notificações de infração e bloqueios cautelares objeto deste relatório no Pix.",
+          "title": "Data-base"
+        },
+        "QtdePixcontestados": {
+          "type": "number",
+          "description": "Corresponde à quantidade de transações Pix liquidadas que foram posteriormente contestadas pelos usuários pagadores.",
+          "title": "Qtde Pix contestados"
+        },
+        "Qtdecontestacoesaceitas": {
+          "type": "number",
+          "description": "Corresponde à quantidade de transações Pix cujas contestações foram acatadas pelas instituições detentoras das contas dos usuários recebedores.",
+          "title": "Qtde contestações aceitas"
+        },
+        "Qtdecontestacoesrejeitadas": {
+          "type": "number",
+          "description": "Corresponde à quantidade de transações Pix cujas contestações não foram aceitas pelas instituições  detentoras das contas dos usuários recebedores.",
+          "title": "Qtde contestações rejeitadas"
+        },
+        "Qtdecontestacoesaceitasacada100mil": {
+          "type": "number",
+          "description": "(Qtd Pix contestados/Total de Transações de Pix Liquidadas no SPI) x 100.000",
+          "title": "Qtde contestações aceitas a cada 100.000 transações"
+        },
+        "QtdeUsuarioscommarcacoesdefraude": {
+          "type": "number",
+          "description": "Corresponde  à quantidade de usuários que receberam marcações de fraudes no Pix.",
+          "title": "Qtde Usuários com marcações de fraude"
+        },
+        "QtdeChavesPixcommarcacoesdefraude": {
+          "type": "number",
+          "description": "Corresponde à quantidade de chaves que receberam marcação de fraudes no Pix.",
+          "title": "Qtde Chaves Pix com marcações de fraude"
+        },
+        "ValorPixcontestadosaceitos": {
+          "type": "number",
+          "description": "Corresponde ao montante de recursos contestados no Pix cuja contestação foi acatada pelas instituições detentoras das contas dos usuários recebedores.",
+          "title": "Valor Pix contestados aceitos (R$)"
+        },
+        "QuantidadedevolvidaintegralmentepormeiodoMED": {
+          "type": "number",
+          "description": "Corresponde à quantidade de Pix contestados e devolvidos integralmente ao usuário pagador durante o processo de contestação, sem considerar as eventuais devoluções parciais previstas no art. 41-D, § 2º,  do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020.",
+          "title": "Quantidade devolvida integralmente por meio do MED"
+        },
+        "ValorPixdevolvidosintegralmente": {
+          "type": "number",
+          "description": "Corresponde ao montante de recursos devolvidos integralmente ao usuário pagador durante o processo de contestação, sem considerar as eventuais devoluções parciais previstas no art. 41-D, § 2º,  do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020.",
+          "title": "Valor Pix devolvidos integralmente por meio do MED (R$)"
+        },
+        "QuantidadedevolvidaparcialmentepormeiodoMED": {
+          "type": "number",
+          "description": "Corresponde à quantidade de Pix contestados e devolvidos parcialmente ao usuário pagador durante o processo de contestação, sem considerar as eventuais devoluções parciais previstas no art. 41-D, § 2º,  do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020.",
+          "title": "Quantidade devolvida parcialmente por meio do MED"
+        },
+        "ValorPixdevolvidosparcialmente": {
+          "type": "number",
+          "description": "Corresponde ao montante de recursos devolvidos parcialmente ao usuário pagador durante o processo de contestação, sem considerar as eventuais devoluções parciais previstas no art. 41-D, § 2º,  do Regulamento Anexo à Resolução BCB n° 1, de 12 de agosto de 2020.",
+          "title": "Valor Pix devolvidos parcialmente por meio do MED (R$)"
+        },
+        "ValorPixresidualnaodevolvido": {
+          "type": "number",
+          "description": "Corresponde ao montante de recursos contestados no Pix que não foram devolvidos parcialmente durante o processo de contestação  por insuficiência de saldo na conta do usuário recebedor.",
+          "title": "Valor Pix residual não devolvido após devolução parcial durante o processo de contestação"
+        },
+        "Quantidadedenaodevolvidossaldoinsuficiente": {
+          "type": "number",
+          "description": "Corresponde a à quantidade de Pix contestados, mas que foram integralmente não devolvidos por insuficiência de saldo na conta do usuário recebedor contestado.",
+          "title": "Quantidade de Pix integralmente não devolvidos - saldo insuficiente"
+        },
+        "ValorPixnaodevolvidossaldoinsuficiente": {
+          "type": "number",
+          "description": "Corresponde ao montante de recursos contestados no Pix, mas que foram integralmente não devolvidos por insuficiência de saldo na conta do usuário recebedor contestado.",
+          "title": "Valor Pix integralmente não devolvidos - saldo insuficiente (R$)"
+        },
+        "Quantidadedenaodevolvidoscontaencerrada": {
+          "type": "number",
+          "description": "Corresponde à quantidade de Pix contestados, mas que foram integralmente não devolvidos pelo fato de a conta do usuário recebedor contestado estar encerrada.",
+          "title": "Quantidade  de Pix integralmente não devolvidos - conta encerrada"
+        },
+        "Valornaodevolvidoscontaencerrada": {
+          "type": "number",
+          "description": "Corresponde ao montante de recursos contestados no Pix, mas que foram integralmente não devolvidos pelo fato de a conta do usuário recebedor contestado estar encerrada.",
+          "title": "Valor Pix integralmente não devolvidos - conta encerrada (R$)"
+        },
+        "Quantidadedenaodevolvidosmotivosdiversos": {
+          "type": "number",
+          "description": "Corresponde a à quantidade de Pix contestados, mas que foram integralmente não devolvidos por outros motivos que não o encerramento ou a insuficiência de saldo na conta do usuário recebedor contestado.",
+          "title": "Quantidade de Pix integralmente não devolvidos - motivos diversos"
+        },
+        "ValorPixnaodevolvidosmotivosdiversos": {
+          "type": "number",
+          "description": "Corresponde ao montante de recursos contestados no Pix, mas que foram integralmente não devolvidos por outros motivos que não o encerramento ou a insuficiência de saldo na conta do usuário recebedor contestado.",
+          "title": "Valor Pix integralmente não devolvidos - motivos diversos (R$)"
+        },
+        "PercentualdeDevolucao": {
+          "type": "number",
+          "description": "Razão entre o Valor total Pix devolvidos e o Valor Pix contestados aceitos.",
+          "title": "Percentual de Devolução"
+        },
+        "QtdePixbloqueadoscautelarmenteeliberados": {
+          "type": "number",
+          "description": "Corresponde ao número de Pix enviados e que, após bloqueio cautelar realizado pela instituição detentora da conta do usuário recebedor, foram liberados ao usuário recebedor por não haver evidência de fraude na transação.",
+          "title": "Qtde Pix bloqueados cautelarmente e liberados"
+        },
+        "ValorPixbloqueadoscautelarmenteeliberados": {
+          "type": "number",
+          "description": "Corresponde ao montante de recursos enviados por Pix e que, após bloqueio cautelar realizado pela instituição detentora da conta do usuário recebedor, foram liberados ao usuário recebedor por não haver evidência de fraude na transação.",
+          "title": "Valor Pix bloqueados cautelarmente e liberados (R$)"
+        },
+        "QtdePixbloqueadoscautelarmenteedevolvidos": {
+          "type": "number",
+          "description": "Corresponde ao número de transações Pix enviadas e que, após bloqueio cautelar realizado pela instituição detentora da conta do usuário recebedor, foram devolvidas ao usuário pagador em face de fundada suspeita de fraude na transação.",
+          "title": "Qtde Pix bloqueados cautelarmente e devolvidos"
+        },
+        "ValorPixbloqueadoscautelarmenteedevolvidos": {
+          "type": "number",
+          "description": "Corresponde ao montante de recursos enviados por Pix e que, após bloqueio cautelar realizado pela instituição detentora da conta do usuário recebedor, foram devolvidas ao usuário pagador em face de fundada suspeita de fraude na transação.",
+          "title": "Valor Pix bloqueados cautelarmente e devolvidos (R$)"
+        }
+      },
+      "description": "Estatísticas de Fraude no Pix (MED)"
+    },
+    "RespostaEstatisticasFraudesPix": {
+      "properties": {
+        "@odata.context": {
+          "type": "string"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/EstatisticasFraudesPix"
+          }
+        }
+      }
+    },
+    "PixUsuariosCadastradosDICT": {
+      "properties": {
+        "DataGraficosPix": {
+          "type": "string",
+          "format": "date",
+          "description": "Data de referencia",
+          "title": "Data"
+        },
+        "qtdUsuariosPessoaFisica": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Quantidade de pessoas físicas",
+          "title": "Pessoa Física"
+        },
+        "qtdUsuariosPessoaJuridica": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Quantidade de pessoas jurídicas",
+          "title": "Pessoa Jurídica"
+        },
+        "qtdUsuariosCadastradosDICTTotal": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Total de usuários cadastrados no DICT",
+          "title": "Total"
+        }
+      },
+      "description": "Estoque do último dia do mês de usuários cadastrados no DICT, por natureza do usuário"
+    },
+    "RespostaPixUsuariosCadastradosDICT": {
+      "properties": {
+        "@odata.context": {
+          "type": "string"
+        },
+        "value": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/PixUsuariosCadastradosDICT"
+          }
+        }
+      }
+    }
+  }
+}

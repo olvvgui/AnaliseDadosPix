@@ -18,6 +18,9 @@ from .comparacoes import comparacao_pf_pj_por_municipio, comparacao_pf_pj_por_re
 from .regioes import uso_total_pf_por_regiao, uso_total_pj_por_regiao
 from .ticket import ticket_medio_base, ticket_medio_por_municipio
 
+from .indicadores import indicadores_base
+from .outliers import outliers_por_estado
+
 ANALISES = {
     "municipios": (
         valor_total_pagado_por_municipio, valor_total_recebido_por_municipio,
@@ -31,4 +34,6 @@ ANALISES = {
     ),
     "pagadores": (total_pix_por_municipio_pessoa, frequencia_pagamentos_por_pagador),
     "ticket": (ticket_medio_base, ticket_medio_por_municipio),
+    "indicadores": (indicadores_base,),
+    "outliers": (outliers_por_estado,),
 }

@@ -43,13 +43,16 @@ def add_uf(raw_df: pd.DataFrame) -> pd.DataFrame:
 def add_regiao(raw_df: pd.DataFrame) -> pd.DataFrame:
     mapa_regiao = {
         "N": "NORTE",
+        "NO": "NORTE",
         "NE": "NORDESTE",
         "CO": "CENTRO-OESTE",
         "SE": "SUDESTE",
         "SU": "SUL",
     }
-    raw_df["Regiao"] = raw_df["Sigla_Regiao"].map(mapa_regiao)
-    return raw_df
+    regioes = raw_df["Sigla_Regiao"].map(mapa_regiao)
+    if "Regiao" in raw_df:
+        regioes = raw_df["Regiao"].fillna(regioes)
+    return raw_df.assign(Regiao=regioes)
 
 
 def to_parquet(raw_df: pd.DataFrame, caminho: Path) -> None:

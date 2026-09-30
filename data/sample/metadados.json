@@ -1,0 +1,47 @@
+{
+  "fonte": "https://olinda.bcb.gov.br/olinda/servico/Pix_DadosAbertos/versao/v1/odata/TransacoesPixPorMunicipio(DataBase=@DataBase)",
+  "parametros": {
+    "@DataBase": "'202011'",
+    "$format": "json",
+    "$select": "AnoMes,Municipio_Ibge,Municipio,Estado_Ibge,Estado,Sigla_Regiao,Regiao,VL_PagadorPF,QT_PagadorPF,VL_RecebedorPF,QT_RecebedorPF,QT_PES_PagadorPF,QT_PES_RecebedorPF,VL_PagadorPJ,QT_PagadorPJ,VL_RecebedorPJ,QT_RecebedorPJ,QT_PES_PagadorPJ,QT_PES_RecebedorPJ",
+    "$orderby": "AnoMes asc,Municipio_Ibge asc",
+    "$filter": "AnoMes eq 202011"
+  },
+  "coletado_em_utc": "2026-09-30T18:35:02.256285+00:00",
+  "quantidade_registros": 5569,
+  "competencias": [
+    202011
+  ],
+  "municipios_distintos": 5568,
+  "registros_sem_localizacao": 1,
+  "limite_atingido": false,
+  "cobertura_nacional_validada": false,
+  "colunas": {
+    "AnoMes": "Int64",
+    "Municipio_Ibge": "Int64",
+    "Municipio": "str",
+    "Estado_Ibge": "Int64",
+    "Estado": "str",
+    "Sigla_Regiao": "str",
+    "Regiao": "str",
+    "VL_PagadorPF": "float64",
+    "QT_PagadorPF": "Int64",
+    "VL_RecebedorPF": "float64",
+    "QT_RecebedorPF": "Int64",
+    "QT_PES_PagadorPF": "Int64",
+    "QT_PES_RecebedorPF": "Int64",
+    "VL_PagadorPJ": "float64",
+    "QT_PagadorPJ": "Int64",
+    "VL_RecebedorPJ": "float64",
+    "QT_RecebedorPJ": "Int64",
+    "QT_PES_PagadorPJ": "Int64",
+    "QT_PES_RecebedorPJ": "Int64",
+    "DataCompetencia": "datetime64[us]",
+    "UF": "str",
+    "LocalizacaoIdentificada": "bool",
+    "Ano": "Int64",
+    "Mes": "Int64",
+    "ColetadoEmUTC": "datetime64[us, UTC]"
+  },
+  "nota": "Snapshot real e fixo da consulta sem $top, filtrada por AnoMes=202011; não certifica cobertura nacional."
+}

@@ -8,5 +8,11 @@ __pycache__/
 !.env.example
 .agents/
 .codex/
-docs/
+docs/bcb/*.html
 data/processed/**/*.parquet
+
+data/pix_municipios/
+data/processed/
+.DS_Store
+node_modules/
+localfiles/
